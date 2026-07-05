@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ghostHz Scripts</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+
+background:#07111f;
+color:white;
+
+}
+
+header{
+
+background:linear-gradient(90deg,#0b5fff,#009dff);
+padding:25px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,140,255,.5);
+
+}
+
+header h1{
+
+font-size:35px;
+
+}
+
+.search{
+
+width:90%;
+max-width:600px;
+display:block;
+margin:30px auto;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#101b2f;
+color:white;
+font-size:16px;
+
+}
+
+.container{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+padding:25px;
+
+}
+
+.card{
+
+background:#111c32;
+border-radius:18px;
+overflow:hidden;
+transition:.3s;
+border:1px solid #1f6fff;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(0,150,255,.4);
+
+}
+
+.card img{
+
+width:100%;
+height:180px;
+object-fit:cover;
+
+}
+
+.card h2{
+
+padding:15px;
+text-align:center;
+font-size:20px;
+
+}
+
+button{
+
+width:90%;
+margin:15px auto;
+display:block;
+padding:14px;
+border:none;
+border-radius:10px;
+background:#1677ff;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.2s;
+
+}
+
+button:hover{
+
+background:#3390ff;
+
+}
+
+.msg{
+
+text-align:center;
+color:#22ff88;
+padding-bottom:15px;
+opacity:0;
+transition:.3s;
+
+}
+
+.show{
+
+opacity:1;
+
+}
+
+footer{
+
+text-align:center;
+padding:25px;
+color:#8ba6d9;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>👻 ghostHz Scripts</h1>
+
+<p>Scripts rápidos • Botão copiar • Atualizações frequentes</p>
+
+</header>
+
+<input
+class="search"
+placeholder="Pesquisar script..."
+onkeyup="pesquisar(this.value)">
+
+<div class="container" id="cards">
+
+</div>
+
+<footer>
+
+ghostHz Scripts © 2026
+
+</footer>
+
+<script>
+
+const scripts=[
+
+{
+titulo:"Blox Fruits",
+texto:"Exemplo de texto para copiar",
+imagem:"https://picsum.photos/400/220?1"
+},
+
+{
+titulo:"Grow a Garden",
+texto:"Exemplo de texto para copiar",
+imagem:"https://picsum.photos/400/220?2"
+},
+
+{
+titulo:"Blue Lock",
+texto:"Exemplo de texto para copiar",
+imagem:"https://picsum.photos/400/220?3"
+},
+
+{
+titulo:"Pet Simulator",
+texto:"Exemplo de texto para copiar",
+imagem:"https://picsum.photos/400/220?4"
+},
+
+{
+titulo:"Anime Rangers",
+texto:"Exemplo de texto para copiar",
+imagem:"https://picsum.photos/400/220?5"
+},
+
+{
+titulo:"Dead Rails",
+texto:"Exemplo de texto para copiar",
+imagem:"https://picsum.photos/400/220?6"
+},
+
+{
+titulo:"Murder Mystery",
+texto:"Exemplo de texto para copiar",
+imagem:"https://picsum.photos/400/220?7"
+},
+
+{
+titulo:"Fisch",
+texto:"Exemplo de texto para copiar",
+imagem:"https://picsum.photos/400/220?8"
+},
+
+{
+titulo:"Arise Crossover",
+texto:"Exemplo de texto para copiar",
+imagem:"https://picsum.photos/400/220?9"
+},
+
+{
+titulo:"Doors",
+texto:"Exemplo de texto para copiar",
+imagem:"https://picsum.photos/400/220?10"
+}
+
+];
+
+function carregar(){
+
+const cards=document.getElementById("cards");
+
+cards.innerHTML="";
+
+scripts.forEach((s,i)=>{
+
+cards.innerHTML+=`
+
+<div class="card">
+
+<img src="${s.imagem}">
+
+<h2>${s.titulo}</h2>
+
+<button onclick="copiar(${i})">
+
+📋 Copiar Script
+
+</button>
+
+<div class="msg" id="m${i}">
+
+✅ Copiado!
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+function copiar(i){
+
+navigator.clipboard.writeText(scripts[i].texto);
+
+const msg=document.getElementById("m"+i);
+
+msg.classList.add("show");
+
+setTimeout(()=>{
+
+msg.classList.remove("show");
+
+},1500);
+
+}
+
+function pesquisar(nome){
+
+nome=nome.toLowerCase();
+
+document.querySelectorAll(".card").forEach(card=>{
+
+card.style.display=
+
+card.innerText.toLowerCase().includes(nome)
+
+?
+
+"block"
+
+:
+
+"none";
+
+});
+
+}
+
+carregar();
+
+</script>
+
+</body>
+</html>
